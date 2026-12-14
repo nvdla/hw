@@ -450,7 +450,7 @@ assign i_pre_sft_pd = i_sat_sel ? i_sat_pd[47:0] : {48{1'b0}};
 assign i_sat_sign   = i_sat_pd[48  -1];
 assign {i_sft_pd[47:0], i_guide, i_stick[14:0]} = ($signed({i_pre_sft_pd, 16'b0}) >>> cfg_truncate);
 
-assign i_sft_need_sat = (i_sat_sign  & ~(&i_sft_pd[46:31])) |
+assign i_sft_need_sat = (i_sat_sign  & ~(&i_sft_pd[46:31]) & ~(&{i_sft_pd[46:32], ~i_sft_pd[31], i_sft_pd[30:0], i_point5})) |
                         (~i_sat_sign &  (|i_sft_pd[46:31])) |
                         (~i_sat_sign & (&{i_sft_pd[30:0], i_point5}));
 assign i_sft_max = i_sat_sign ? {1'b1, 31'b0} : ~{1'b1, 31'b0};
